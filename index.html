@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toán 9 — Cuối học kỳ 1 năm học 2026–2027 · THCS Việt Khê</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2434;--muted:#5b6b82;--brand:#1d4ed8;--brand2:#0ea5e9;--ok:#15803d;--bad:#dc2626;--line:#dbe3ef;--soft:#eaf1fe}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+header{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;padding:26px 16px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.92}
+main{max-width:920px;margin:0 auto;padding:18px 14px 60px}
+.search{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:16px;margin:6px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+.card h2{margin:0 0 4px;font-size:20px}.muted{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,.btn{cursor:pointer;border:1px solid var(--brand);background:#fff;color:var(--brand);padding:8px 16px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--soft)}button.primary{background:var(--brand);color:#fff}
+button.primary:hover{background:#1e40af}button:disabled{opacity:.5;cursor:default}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.nav button{padding:4px 10px;font-size:14px;border-color:var(--line);color:var(--muted)}
+.nav .sep{align-self:center;color:var(--muted);font-weight:700;margin:0 2px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.q h3{margin:0 0 8px;font-size:17px}.q h3 .pts{color:var(--muted);font-weight:400;font-size:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:400;background:#fff;width:100%}
+.opt.sel{border-color:var(--brand);background:var(--soft);font-weight:600}
+.opt.right{border-color:var(--ok);background:#e8f7ee}.opt.wrong{border-color:var(--bad);background:#fdecec}
+.tf{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.tf .txt{flex:1}.tf .pick{display:flex;gap:6px;flex-shrink:0}
+.tf .pick button{padding:4px 14px;font-size:14px}
+.tf .pick button.sel{background:var(--brand);color:#fff}
+.tf .pick button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.tf .pick button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+input.ans{padding:9px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;width:220px;max-width:100%}
+input.ans.right{border-color:var(--ok);background:#e8f7ee}input.ans.wrong{border-color:var(--bad);background:#fdecec}
+.sol{display:none;background:#f8fafc;border-left:4px solid var(--brand2);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:12px}
+.sol.show{display:block}.sol b{color:var(--brand)}
+.feedback{margin-top:10px;font-weight:700}.feedback.ok{color:var(--ok)}.feedback.bad{color:var(--bad)}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer{font-weight:800;font-size:20px;color:var(--brand);margin-left:auto}
+.timer.low{color:var(--bad)}
+.score{font-size:22px;font-weight:800;color:var(--brand)}
+.slide{min-height:46vh;display:flex;flex-direction:column;justify-content:center}
+.slide .q{font-size:20px}.slide .opt{font-size:18px;padding:14px 18px}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:14px}
+.part{font-size:20px;margin:22px 0 4px;color:var(--brand)}
+</style>
+</head>
+<body>
+<header>
+<h1>Toán 9 — Cuối học kỳ 1 năm học 2026–2027</h1>
+<p>Trường THCS Việt Khê · 4 đề kiểm tra (đã sửa) · Mỗi đề 22 câu, 10 điểm, 90 phút</p>
+</header>
+<main id="app"></main>
+<footer>Phần I: 3,0 điểm · Phần II: 4,0 điểm (mỗi câu Đúng–Sai 1,0 điểm) · Phần III: 3,0 điểm</footer>
+<script>
+const DATA = [{"id": 1, "ten": "ĐỀ SỐ 1 (Khánh Hòa)", "phan1": [{"cau": "Cho đường tròn (O; 10 cm). Độ dài dây lớn nhất của đường tròn là:", "phuong_an": ["10 cm", "20 cm", "15 cm", "5 cm"], "dap_an": "B"}, {"cau": "Cho hai điểm A, B nằm trên đường tròn (O) sao cho ∠AOB = 120°. Số đo cung nhỏ AB là:", "phuong_an": ["60°", "180°", "240°", "120°"], "dap_an": "D"}, {"cau": "Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?", "phuong_an": ["4/x + 2 > 0", "12x² < 5", "2x − 3 ≥ 0", "0x + 5 ≤ 10"], "dap_an": "C"}, {"cau": "Giá trị của sin 30° bằng:", "phuong_an": ["√2/2", "1/2", "1", "√3/2"], "dap_an": "B"}, {"cau": "Cho a > b. Khẳng định nào sau đây là khẳng định sai?", "phuong_an": ["3a > 3b", "a + 2026 > b + 2026", "−3a > −3b", "a − 3 > b − 3"], "dap_an": "C"}, {"cau": "Góc ở tâm của đường tròn (O) là góc có:", "phuong_an": ["Đỉnh trùng với tâm O", "Đỉnh nằm trên đường tròn", "Đỉnh nằm ngoài đường tròn", "Đỉnh nằm trong đường tròn nhưng khác O"], "dap_an": "A"}, {"cau": "Số nào sau đây không có căn bậc hai?", "phuong_an": ["1", "−4", "16", "0"], "dap_an": "B"}, {"cau": "Phương trình nào sau đây không phải là phương trình bậc nhất hai ẩn?", "phuong_an": ["0x + 4y = 8", "0x + 0y = −2", "3x − 0y = 3", "x + y = 7"], "dap_an": "B"}, {"cau": "Nghiệm của phương trình (x + 3)(x − 2) = 0 là:", "phuong_an": ["x = 3; x = 2", "x = −3; x = −2", "x = −3; x = 2", "x = 3; x = −2"], "dap_an": "C"}, {"cau": "Cho tam giác ABC vuông tại A. Khi đó cos B bằng:", "phuong_an": ["AB/BC", "AB/AC", "AC/AB", "BC/AB"], "dap_an": "A"}, {"cau": "Khẳng định nào sau đây đúng về trục đối xứng của đường tròn?", "phuong_an": ["Đường tròn không có trục đối xứng", "Đường tròn chỉ có một trục đối xứng", "Đường tròn có hai trục đối xứng vuông góc với nhau", "Đường tròn có vô số trục đối xứng"], "dap_an": "D"}, {"cau": "Giá trị của biểu thức √192 : √3 bằng:", "phuong_an": ["8", "24", "64", "576"], "dap_an": "A"}], "phan2": [{"cau": "Cho ba điểm A, B, C nằm trên đường tròn (O; 3 cm) sao cho tam giác ABC vuông cân tại A.", "y": ["BC = 6 cm.", "Cung nhỏ AB có số đo 45°.", "Cung lớn AC có số đo 270°.", "AB = 3√2 cm."], "dap_an": ["Đ", "S", "Đ", "Đ"]}, {"cau": "Cho biểu thức M = √[16(x² − 6x + 9)].", "y": ["Khi x = 2 thì M = 4.", "Điều kiện xác định của biểu thức M là x ≥ 3.", "Khi x ≥ 3 thì M = 4x − 12.", "Khi M = 16 thì x chỉ có một giá trị bằng 7."], "dap_an": ["Đ", "S", "Đ", "S"]}, {"cau": "Bạn Dung mua 15 hộp bánh và 5 túi kẹo hết tổng cộng 850 nghìn đồng. Biết một hộp bánh đắt hơn một túi kẹo 10 nghìn đồng. Gọi x là giá một hộp bánh, y là giá một túi kẹo (đơn vị: nghìn đồng; x > 10, y > 0).", "y": ["Ta có phương trình 3x + y = 170.", "Ta có phương trình x − y = 10.", "Mỗi hộp bánh có giá 40 nghìn đồng.", "Nếu mua thêm 2 túi kẹo nữa thì tổng số tiền phải trả là 920 nghìn đồng."], "dap_an": ["Đ", "Đ", "S", "Đ"]}, {"cau": "Cho đường tròn (O) có đường kính MN, dây AB không đi qua tâm và AB ⊥ MN tại I. Kẻ OK ⊥ AN tại K.", "y": ["Bốn điểm A, I, O, K cùng thuộc đường tròn đường kính AO.", "Tam giác OAN cân tại O.", "K là trung điểm của đoạn thẳng AN.", "AN · AK = NO · NI."], "dap_an": ["Đ", "Đ", "Đ", "Đ"]}], "phan3": [{"cau": "Cặp số (a; b) là nghiệm của hệ phương trình {2x + 3y = 11; x − 3y = 1}. Tính giá trị của biểu thức P = a + b.", "dap_an": "5"}, {"cau": "Thực hành đo chiều cao của một cây xanh: gọi AB là chiều cao của cây (A là ngọn cây, B là gốc cây), O là vị trí đặt giác kế. Kẻ OH vuông góc với AB tại H (H nằm trên AB) sao cho OH = 3 m, ∠AOH = 42° và ∠HOB = 28°. Tính chiều cao AB của cây theo mét, làm tròn kết quả đến hàng phần mười.", "dap_an": "4,3 m"}, {"cau": "Cho đường tròn (O; R) có đường kính AB và dây AC = R. Tính số đo của góc ABC theo độ.", "dap_an": "30°"}, {"cau": "Tìm giá trị nguyên lớn nhất của x thỏa mãn bất phương trình 2x + 1 ≤ 10.", "dap_an": "4"}, {"cau": "Cho a > b. Hiệu (2a + 5) − (a + b + 5) mang dấu gì? Ghi “dương” hoặc “âm”.", "dap_an": "dương"}, {"cau": "Cho đường tròn (O; 5 cm) và dây AB = 8 cm. Tính khoảng cách từ tâm O đến dây AB theo centimét.", "dap_an": "3 cm"}], "loi_giai": {"1": "Dây lớn nhất của đường tròn là đường kính. Đường kính bằng 2 · 10 = 20 cm. Chọn B.", "10": "Trong tam giác ABC vuông tại A, cos B = cạnh kề/cạnh huyền = AB/BC. Chọn A.", "11": "Mọi đường thẳng đi qua tâm đều là trục đối xứng của đường tròn, nên đường tròn có vô số trục đối xứng. Chọn D.", "12": "√192 : √3 = √(192 : 3) = √64 = 8. Chọn A.", "13": "a) Đúng: tam giác ABC vuông tại A nội tiếp (O; 3 cm) nên BC là đường kính, BC = 6 cm. b) Sai: ∠ACB = 45° là góc nội tiếp chắn cung AB nên cung nhỏ AB có số đo 2 · 45° = 90°. c) Đúng: tương tự cung nhỏ AC bằng 90°, nên cung lớn AC bằng 360° − 90° = 270°. d) Đúng: AB = AC và AB² + AC² = BC² = 36 nên AB² = 18, AB = 3√2 cm.", "14": "Ta có M = √[16(x − 3)²] = 4|x − 3|. a) Đúng: x = 2 cho M = 4|−1| = 4. b) Sai: (x − 3)² ≥ 0 với mọi x nên M xác định với mọi x. c) Đúng: x ≥ 3 thì |x − 3| = x − 3 nên M = 4(x − 3) = 4x − 12. d) Sai: M = 16 cho |x − 3| = 4, tức x = 7 hoặc x = −1, có hai giá trị.", "15": "a) Đúng: 15x + 5y = 850, chia hai vế cho 5 được 3x + y = 170. b) Đúng: hộp bánh đắt hơn túi kẹo 10 nghìn đồng nên x − y = 10. c) Sai: giải hệ được x = 45, y = 35, mỗi hộp bánh giá 45 nghìn đồng. d) Đúng: mua thêm 2 túi kẹo tốn thêm 2 · 35 = 70 nghìn đồng, tổng là 850 + 70 = 920 nghìn đồng.", "16": "a) Đúng: ∠AIO = 90° (AB ⊥ MN) và ∠AKO = 90° (OK ⊥ AN) nên I, K cùng nằm trên đường tròn đường kính AO. b) Đúng: OA = ON = R nên tam giác OAN cân tại O. c) Đúng: đường thẳng qua tâm O vuông góc với dây AN thì đi qua trung điểm của AN, nên K là trung điểm AN. d) Đúng: tam giác MAN vuông tại A với AI ⊥ MN nên AN² = NI · NM = 2 · NI · NO; mà AK = AN/2 nên AN · AK = AN²/2 = NO · NI.", "17": "Cộng hai phương trình được 3x = 12 nên a = x = 4; thay vào x − 3y = 1 được y = 1 = b. Vậy P = a + b = 5.", "18": "AH = OH · tan 42° = 3 · tan 42° và HB = OH · tan 28° = 3 · tan 28°. Chiều cao cây AB = AH + HB = 3(tan 42° + tan 28°) ≈ 4,3 m.", "19": "OA = OC = AC = R nên tam giác OAC đều, ∠AOC = 60°. Góc ABC là góc nội tiếp chắn cung AC nên ∠ABC = 60°/2 = 30°.", "2": "Số đo cung nhỏ AB bằng số đo góc ở tâm chắn cung đó, tức ∠AOB = 120°. Chọn D.", "20": "2x + 1 ≤ 10 cho 2x ≤ 9, tức x ≤ 4,5. Giá trị nguyên lớn nhất thỏa mãn là 4.", "21": "(2a + 5) − (a + b + 5) = a − b > 0 vì a > b. Hiệu mang dấu dương.", "22": "Gọi H là trung điểm của AB thì OH ⊥ AB và AH = 4 cm. Theo định lí Pythagore, OH = √(OA² − AH²) = √(25 − 16) = 3 cm.", "3": "Bất phương trình bậc nhất một ẩn có dạng ax + b > 0 (hoặc <, ≥, ≤) với a ≠ 0. Chỉ 2x − 3 ≥ 0 thỏa mãn. Chọn C.", "4": "Theo giá trị lượng giác của góc đặc biệt, sin 30° = 1/2. Chọn B.", "5": "Khi nhân hai vế của a > b với số âm −3, bất đẳng thức đổi chiều: −3a < −3b. Vậy khẳng định −3a > −3b là sai. Chọn C.", "6": "Theo định nghĩa, góc ở tâm là góc có đỉnh trùng với tâm của đường tròn. Chọn A.", "7": "Số âm không có căn bậc hai trong tập số thực, nên −4 không có căn bậc hai. Chọn B.", "8": "Phương trình bậc nhất hai ẩn có dạng ax + by = c với a, b không đồng thời bằng 0. Phương trình 0x + 0y = −2 vi phạm điều kiện này. Chọn B.", "9": "(x + 3)(x − 2) = 0 khi x + 3 = 0 hoặc x − 2 = 0, tức x = −3 hoặc x = 2. Chọn C."}}, {"id": 2, "ten": "ĐỀ SỐ 2 (Phú Thọ)", "phan1": [{"cau": "Khi giải hệ phương trình {3x − 4y = 3 (1); 2x + y = −1 (2)} bằng phương pháp thế, từ (2) ta có y = −2x − 1. Thay vào (1) ta được:", "phuong_an": ["−4(−2x − 1) = 3", "3x + 4(−2x − 1) = 3", "3(−2y − 1) − 4y = 3", "3x − 4(−2x − 1) = 3"], "dap_an": "D"}, {"cau": "Với x > 0, biểu thức −√(20x³)/√(5x) bằng:", "phuong_an": ["2x√x", "4x", "2x²", "−2x"], "dap_an": "D"}, {"cau": "Cho đường tròn (O; R) và đường thẳng a cách O một khoảng 10 cm. Đường thẳng a cắt đường tròn tại hai điểm phân biệt khi:", "phuong_an": ["R = 10 cm", "R < 10 cm", "R > 10 cm", "R ≤ 10 cm"], "dap_an": "C"}, {"cau": "Cho a < b. Khẳng định nào sau đây đúng?", "phuong_an": ["−3a + 1 > −3b + 1", "−5a < −5b", "5a > 5b", "a − 3 > b − 3"], "dap_an": "A"}, {"cau": "Phương trình (2x + 1)(−3x + 9) = 0 có các nghiệm là:", "phuong_an": ["x = 1/2; x = −3", "x = 1/2; x = 3", "x = −1/2; x = 3", "x = −1/2; x = −3"], "dap_an": "C"}, {"cau": "Với x không âm, ta có √(15x) bằng:", "phuong_an": ["√15 − √x", "√15 · √x", "√15 · x", "15x"], "dap_an": "B"}, {"cau": "Giá trị của tan 60° là:", "phuong_an": ["1/2", "√3", "1/√3", "√3/2"], "dap_an": "B"}, {"cau": "Độ dài l của cung tròn có số đo n° trên đường tròn bán kính R được tính theo công thức:", "phuong_an": ["l = 2πRn/180", "l = πRn/360", "l = πRn/180", "l = πR²n/360"], "dap_an": "C"}, {"cau": "Đường tròn có bao nhiêu tâm đối xứng?", "phuong_an": ["0", "2", "1", "4"], "dap_an": "C"}, {"cau": "Căn thức √(x + 2026) xác định khi:", "phuong_an": ["x < −2026", "x ≤ −2027", "x ≥ −2026", "x < 2026"], "dap_an": "C"}, {"cau": "Nghiệm của bất phương trình −3x − 15 < 0 là:", "phuong_an": ["x < −5", "x > −5", "x > −3", "x > 3"], "dap_an": "B"}, {"cau": "Cho hai điểm M, N thuộc đường tròn (O) với góc ở tâm ∠MON = 120°. Số đo cung nhỏ MN là:", "phuong_an": ["120°", "240°", "180°", "60°"], "dap_an": "A"}], "phan2": [{"cau": "Một hợp tác xã trồng cây ăn quả ở Đoan Hùng bán hai loại bưởi đặc sản: bưởi loại I giá 45 nghìn đồng/quả, bưởi loại II giá 30 nghìn đồng/quả. Trong tháng 11, hợp tác xã bán được tổng cộng 400 quả bưởi hai loại và thu được 15,3 triệu đồng. Gọi x và y lần lượt là số quả bưởi loại I và loại II bán được trong tháng 11 (x, y ∈ N*).", "y": ["Phương trình biểu diễn số tiền thu được là 30x + 45y = 15300.", "Số tiền thu được từ bán bưởi loại II là 30(400 − x) nghìn đồng.", "Trong tháng 11, hợp tác xã bán được 220 quả bưởi loại I.", "Tháng 12, giá bưởi loại I giảm 20%, giá bưởi loại II tăng 10%; hợp tác xã bán được tổng cộng 450 quả bưởi và thu được 15,48 triệu đồng. Khi đó lượng bưởi loại II bán được trong tháng 12 tăng 33,3% so với tháng 11 (làm tròn đến chữ số thập phân thứ nhất)."], "dap_an": ["S", "Đ", "Đ", "Đ"]}, {"cau": "Để đo chiều cao của tháp truyền hình AB vuông góc với mặt đất, bạn An đứng ở vị trí D cách chân tháp B một khoảng 30 m. Mắt của An ở vị trí C cách mặt đất một khoảng CD = 1,6 m. Từ C kẻ CH ⊥ AB tại H thì ∠ACH = 40°.", "y": ["CH = AC · sin 40°.", "sin 40° = cos ∠CAH.", "Chiều cao AB của tháp lớn hơn 26 m.", "Bạn Bình đứng ở vị trí F ở phía bên kia tháp, mắt ở vị trí E với EF = 1,5 m. Gọi K là hình chiếu của E trên AB, góc nâng nhìn đỉnh tháp là ∠AEK = 50°. Khi đó khoảng cách từ Bình đến chân tháp ngắn hơn khoảng cách từ An đến chân tháp là 9,8 m (làm tròn đến hàng phần mười)."], "dap_an": ["S", "Đ", "Đ", "S"]}, {"cau": "Xét phương trình 2/(x − 1) − 3 = (2x − 6)/(1 − x) và hệ phương trình {2x + y = −4; −x + y = −1}.", "y": ["Điều kiện xác định của phương trình là x ≠ 1.", "Nghiệm của phương trình là x = −1.", "Nghiệm của hệ phương trình là (1; −2).", "Giá trị của biểu thức x² + y² tại nghiệm của hệ phương trình bằng 5."], "dap_an": ["Đ", "Đ", "S", "Đ"]}, {"cau": "Xét các khẳng định toán học sau:", "y": ["Các căn bậc hai của 225 là 15 và −15.", "−2,02 < −2,026.", "Phương trình −3x + (1/3)y = 2 là phương trình bậc nhất hai ẩn.", "Bất phương trình mx + n ≥ 0 là bất phương trình bậc nhất một ẩn x khi m ≠ 0."], "dap_an": ["Đ", "S", "Đ", "Đ"]}], "phan3": [{"cau": "Một công ty cho thuê ô tô tự lái có hai hình thức: Hình thức 1 (phí cố định 600.000 đồng/ngày + 5.000 đồng/km), Hình thức 2 (phí cố định 835.000 đồng/ngày + 3.000 đồng/km). Một khách hàng lựa chọn Hình thức 2 thì phải đi tối thiểu bao nhiêu kilômét nguyên để chi phí thuê xe rẻ hơn Hình thức 1?", "dap_an": "118 km"}, {"cau": "Một tấm kim loại hình vuông ABCD cạnh 1,5 m. Từ điểm E trên BC sao cho CE = 30 cm, người ta cắt theo đường thẳng tiếp xúc với đường tròn (D; 1,5 m) và cắt AB tại F. Tính diện tích tam giác BEF theo mét vuông, làm tròn đến chữ số thập phân thứ nhất.", "dap_an": "0,3 m²"}, {"cau": "Miệng giếng nước là hình tròn (O; R) có chu vi 1,4π m. Người ta xây thành giếng rộng 0,3 m bao quanh miệng giếng. Tính diện tích của thành giếng theo mét vuông (lấy π ≈ 3,14, làm tròn đến chữ số thập phân thứ nhất).", "dap_an": "1,6 m²"}, {"cau": "Có bao nhiêu giá trị nguyên của x nằm trong khoảng (−5; 5) không thỏa mãn điều kiện xác định của phương trình x/(x + 4) + (x − 1)/(x − 3) = −3?", "dap_an": "2"}, {"cau": "Tìm giá trị của x thỏa mãn √(2x − 1) = 3.", "dap_an": "5"}, {"cau": "Một cung tròn có số đo 60° trên đường tròn bán kính 6 cm có độ dài dạng kπ cm. Tìm k.", "dap_an": "2"}], "loi_giai": {"1": "Thay y = −2x − 1 vào phương trình (1): 3x − 4(−2x − 1) = 3. Chọn D.", "10": "√(x + 2026) xác định khi x + 2026 ≥ 0 ⟺ x ≥ −2026. Chọn C.", "11": "−3x − 15 < 0 ⟺ −3x < 15 ⟺ x > −5 (chia hai vế cho −3 phải đổi chiều). Chọn B.", "12": "Số đo cung nhỏ MN bằng số đo góc ở tâm chắn nó: 120°. Chọn A.", "13": "a) Sai: tiền thu được là 45x + 30y = 15300 (nghìn đồng), hai hệ số bị viết ngược. b) Đúng: số quả loại II là 400 − x nên số tiền là 30(400 − x) nghìn đồng. c) Đúng: từ x + y = 400 và 45x + 30y = 15300 giải được x = 220, y = 180. d) Đúng: tháng 12 giá loại I là 36, loại II là 33 nghìn đồng/quả; từ tổng 450 quả và 15480 nghìn đồng giải được loại II bán 240 quả, tăng (240 − 180)/180 ≈ 33,3% so với tháng 11.", "14": "a) Sai: trong tam giác vuông AHC, CH = AC · cos 40° (cạnh kề góc 40°), không phải AC · sin 40°. b) Đúng: ∠CAH = 90° − 40° = 50° và cos 50° = sin 40°. c) Đúng: AH = CH · tan 40° = 30 · tan 40° ≈ 25,17 m nên AB = AH + CD ≈ 26,77 m > 26 m. d) Sai: khoảng cách từ Bình đến chân tháp là (AB − EF)/tan 50° ≈ (26,77 − 1,5)/tan 50° ≈ 21,2 m, chỉ ngắn hơn 30 − 21,2 = 8,8 m, không phải 9,8 m.", "15": "a) Đúng: mẫu x − 1 và 1 − x khác 0 khi x ≠ 1. b) Đúng: quy đồng khử mẫu được 2 − 3(x − 1) = −(2x − 6), giải ra x = −1, thỏa mãn điều kiện. c) Sai: trừ hai phương trình của hệ được 3x = −3 nên x = −1, y = −2; nghiệm là (−1; −2). d) Đúng: x² + y² = (−1)² + (−2)² = 5.", "16": "a) Đúng: 15² = (−15)² = 225 nên 225 có hai căn bậc hai là 15 và −15. b) Sai: −2,02 > −2,026 vì 2,02 < 2,026. c) Đúng: phương trình dạng ax + by = c với a = −3, b = 1/3 đều khác 0. d) Đúng: bất phương trình bậc nhất một ẩn có dạng mx + n ≥ 0 với m ≠ 0.", "17": "Gọi quãng đường là s km. Hình thức 2 rẻ hơn khi 835000 + 3000s < 600000 + 5000s ⟺ 235000 < 2000s ⟺ s > 117,5. Số kilômét nguyên tối thiểu là 118 km.", "18": "BE = 1,5 − 0,3 = 1,2 m. Đặt BF = t; theo tính chất hai tiếp tuyến cắt nhau, EF = FA + EC = (1,5 − t) + 0,3 = 1,8 − t. Tam giác BEF vuông tại B: t² + 1,2² = (1,8 − t)² ⟹ t = 0,5 m. Diện tích = (1/2) · 1,2 · 0,5 = 0,3 m².", "19": "Chu vi miệng giếng 2πR = 1,4π nên R = 0,7 m; bán kính ngoài của thành giếng là 0,7 + 0,3 = 1,0 m. Diện tích thành giếng = π(1,0² − 0,7²) = 0,51π ≈ 1,6 m².", "2": "−√(20x³)/√(5x) = −√(4x²) = −2x (vì x > 0). Chọn D.", "20": "Điều kiện xác định: x ≠ −4 và x ≠ 3. Cả hai giá trị −4 và 3 đều là số nguyên nằm trong khoảng (−5; 5) nên có 2 giá trị.", "21": "√(2x − 1) = 3 ⟺ 2x − 1 = 9 ⟺ x = 5 (thỏa mãn 2x − 1 ≥ 0).", "22": "Độ dài cung = π · 6 · 60/180 = 2π cm, vậy k = 2.", "3": "Đường thẳng cắt đường tròn tại hai điểm phân biệt khi khoảng cách từ tâm đến đường thẳng nhỏ hơn bán kính, tức 10 < R. Chọn C.", "4": "Từ a < b, nhân hai vế với −3 (đổi chiều) được −3a > −3b, cộng 1 hai vế vẫn giữ nguyên chiều: −3a + 1 > −3b + 1. Chọn A.", "5": "(2x + 1)(−3x + 9) = 0 ⟺ 2x + 1 = 0 hoặc −3x + 9 = 0 ⟺ x = −1/2 hoặc x = 3. Chọn C.", "6": "Với x ≥ 0: √(15x) = √15 · √x theo tính chất căn của một tích. Chọn B.", "7": "tan 60° = √3 (giá trị lượng giác của góc đặc biệt). Chọn B.", "8": "Độ dài cung n° của đường tròn bán kính R là l = πRn/180. Chọn C.", "9": "Đường tròn chỉ có một tâm đối xứng, chính là tâm O của nó. Chọn C."}}, {"id": 3, "ten": "ĐỀ SỐ 3 (Tuyên Quang)", "phan1": [{"cau": "Hệ thức nào sau đây đúng?", "phuong_an": ["sin 30° = cos 60°", "sin 30° = sin 60°", "sin 30° = cot 60°", "sin 30° = tan 60°"], "dap_an": "A"}, {"cau": "Cho đường tròn (O; R) và đường thẳng a cách O một khoảng d. Đường thẳng a cắt đường tròn tại hai điểm khi:", "phuong_an": ["d < R", "d > R", "d = R", "d = 2R"], "dap_an": "A"}, {"cau": "Từ điểm P nằm ngoài đường tròn (O) kẻ hai tiếp tuyến PA, PB (A, B là tiếp điểm). Biết PA = 12 cm, khi đó PB bằng:", "phuong_an": ["8 cm", "6 cm", "12 cm", "24 cm"], "dap_an": "C"}, {"cau": "Độ dài dây lớn nhất của đường tròn (O; 4 cm) là:", "phuong_an": ["8 cm", "2 cm", "4 cm", "12 cm"], "dap_an": "A"}, {"cau": "x = −2 là nghiệm của bất phương trình nào sau đây?", "phuong_an": ["3x + 5 > 0", "5 + x > 6", "2x − 1 < −3", "x + 4 < 0"], "dap_an": "C"}, {"cau": "Độ dài cung 40° của đường tròn bán kính 9 cm là:", "phuong_an": ["4π cm", "2π cm", "π cm", "9π cm"], "dap_an": "B"}, {"cau": "Cho đường tròn (O; 7 cm) và điểm M sao cho OM = 8 cm. Khi đó điểm M:", "phuong_an": ["Nằm trong đường tròn (O)", "Trùng với điểm O", "Nằm ngoài đường tròn (O)", "Nằm trên đường tròn (O)"], "dap_an": "C"}, {"cau": "Trong tam giác vuông, mỗi cạnh góc vuông bằng:", "phuong_an": ["Cạnh huyền chia cho sin của góc kề", "Cạnh huyền nhân với sin của góc kề", "Cạnh huyền nhân với tang của góc kề", "Cạnh huyền nhân với côsin của góc kề"], "dap_an": "D"}, {"cau": "Trên đường tròn (O), cho góc ở tâm ∠AOB = 105°. Số đo cung nhỏ AB là:", "phuong_an": ["105°", "75°", "255°", "210°"], "dap_an": "A"}, {"cau": "Cho tam giác ABC vuông tại A. Khi đó sin B bằng:", "phuong_an": ["AC/BC", "AC/AB", "AB/AC", "AB/BC"], "dap_an": "A"}, {"cau": "Cho a > b. Khẳng định nào sau đây đúng?", "phuong_an": ["−3a ≥ −3b", "−3a < −3b", "−3a = −3b", "−3a > −3b"], "dap_an": "B"}, {"cau": "Giá trị của cos 60° bằng:", "phuong_an": ["√2/2", "1/2", "1", "√3/2"], "dap_an": "B"}], "phan2": [{"cau": "Một chiếc thang dài 10 m tựa vào tường, tường vuông góc với mặt đất. Ban đầu thang tạo với mặt đất một góc 60°; sau đó chân thang được dịch ra xa tường đến khi cách tường 8 m.", "y": ["Ban đầu, thang, tường và mặt đất tạo thành một tam giác vuông có cạnh huyền 10 m.", "Khoảng cách ban đầu từ chân thang tới tường bằng 10 · sin 60° (m).", "Ban đầu, đỉnh thang cách mặt đất 5√3 m.", "Sau khi dịch chuyển, đỉnh thang thấp hơn ban đầu khoảng 0,66 m (làm tròn đến hàng phần trăm)."], "dap_an": ["Đ", "S", "Đ", "S"]}, {"cau": "In hai loại ảnh với đơn giá không đổi: 6 ảnh loại I và 4 ảnh loại II hết 108 nghìn đồng; 4 ảnh loại I và 6 ảnh loại II hết 112 nghìn đồng. Gọi x, y lần lượt là giá một ảnh loại I, loại II (nghìn đồng).", "y": ["Cặp số (12; 10) là nghiệm của hệ phương trình {6x + 4y = 108; 4x + 6y = 112}.", "Tổng x + y bằng 22.", "Một ảnh loại II đắt hơn một ảnh loại I là 2 nghìn đồng.", "In thêm 15 ảnh loại I và 10 ảnh loại II, được giảm 10% tổng tiền, thì 240 nghìn đồng đủ để thanh toán."], "dap_an": ["S", "Đ", "Đ", "S"]}, {"cau": "Xét phương trình x/(x − 4) − 3/(x + 4) = x²/[(x − 4)(x + 4)] và biểu thức P = 1/(√x − 3) − 1/(√x + 3) với x ≥ 0, x ≠ 9.", "y": ["Điều kiện xác định của phương trình là x ≠ 4 và x ≠ −4.", "Nghiệm của phương trình là x = −12.", "Biểu thức P rút gọn thành 6/(√x − 9).", "Có đúng một giá trị của x để P = 1, đó là x = 15."], "dap_an": ["Đ", "Đ", "S", "Đ"]}, {"cau": "Cho đường tròn (O; R) và điểm D sao cho OD = 2R. Từ D kẻ hai tiếp tuyến DA, DC tới đường tròn (A, C là tiếp điểm).", "y": ["Bốn điểm O, A, D, C cùng thuộc đường tròn đường kính OD.", "OD là đường trung trực của đoạn thẳng AC.", "∠AOD = 30°.", "Khi R = 6 cm, cung nhỏ AC có độ dài 4π cm."], "dap_an": ["Đ", "Đ", "S", "Đ"]}], "phan3": [{"cau": "Cho tam giác MNP vuông tại M có NP = 11 cm. Tính bán kính đường tròn đi qua ba đỉnh của tam giác theo centimét.", "dap_an": "5,5 cm"}, {"cau": "Tính giá trị của biểu thức √64 + ∛(−125) − √[(−3)²].", "dap_an": "0"}, {"cau": "Cho tam giác ABC vuông tại A có AB = 9 cm và ∠B = 45°. Tính độ dài cạnh AC theo centimét.", "dap_an": "9 cm"}, {"cau": "Một chiếc quạt giấy khi xòe ra có dạng nửa hình tròn bán kính 2 dm. Tính diện tích của quạt theo đềximét vuông (lấy π ≈ 3,14, làm tròn đến hàng phần trăm).", "dap_an": "6,28 dm²"}, {"cau": "Để đo chiều cao của một tượng đài, một người đứng cách chân tượng 9,1 m, dùng giác kế cao 1,5 m và đo được góc nâng tới đỉnh tượng là 35°. Tính chiều cao của tượng theo mét, làm tròn đến hàng phần mười.", "dap_an": "7,9 m"}, {"cau": "Cho đường tròn (O; 10 cm). Một dây của đường tròn cách tâm O một khoảng 6 cm. Tính độ dài của dây đó theo centimét.", "dap_an": "16 cm"}], "loi_giai": {"1": "Hai góc 30° và 60° phụ nhau nên sin 30° = cos 60° = 1/2. Chọn A.", "10": "Tam giác ABC vuông tại A nên sin B = cạnh đối/cạnh huyền = AC/BC. Chọn A.", "11": "Nhân hai vế của a > b với số âm −3 thì bất đẳng thức đổi chiều: −3a < −3b. Chọn B.", "12": "cos 60° = 1/2. Chọn B.", "13": "a) Đúng: tường vuông góc mặt đất nên thang là cạnh huyền 10 m của tam giác vuông. b) Sai: khoảng cách từ chân thang tới tường là cạnh kề góc 60°, bằng 10 · cos 60° = 5 m. c) Đúng: chiều cao đỉnh thang là 10 · sin 60° = 5√3 m. d) Sai: khi chân thang cách tường 8 m, đỉnh thang cao √(10² − 8²) = 6 m, tụt khoảng 5√3 − 6 ≈ 2,66 m, không phải 0,66 m.", "14": "Giải hệ {6x + 4y = 108; 4x + 6y = 112} được x = 10, y = 12. a) Sai: nghiệm là (10; 12), không phải (12; 10). b) Đúng: x + y = 10 + 12 = 22. c) Đúng: y − x = 2 nghìn đồng. d) Sai: tiền in thêm sau giảm 10% là (15 · 10 + 10 · 12) · 90% = 243 nghìn đồng > 240 nghìn đồng nên không đủ.", "15": "a) Đúng: mẫu thức khác 0 khi x ≠ 4 và x ≠ −4. b) Đúng: quy đồng khử mẫu được x(x + 4) − 3(x − 4) = x², rút gọn cho x = −12, thỏa điều kiện. c) Sai: P = [(√x + 3) − (√x − 3)]/(x − 9) = 6/(x − 9), mẫu là x − 9 chứ không phải √x − 9. d) Đúng: P = 1 ⟺ 6/(x − 9) = 1 ⟺ x = 15, thỏa x ≥ 0, x ≠ 9 nên có đúng một giá trị.", "16": "a) Đúng: OA ⊥ DA và OC ⊥ DC nên ∠OAD = ∠OCD = 90°, bốn điểm O, A, D, C cùng thuộc đường tròn đường kính OD. b) Đúng: OA = OC và DA = DC nên OD là đường trung trực của AC. c) Sai: trong tam giác vuông OAD, cos ∠AOD = OA/OD = R/(2R) = 1/2 nên ∠AOD = 60°. d) Đúng: ∠AOC = 2 · 60° = 120°, cung nhỏ AC dài π · 6 · 120/180 = 4π cm.", "17": "Đường tròn qua ba đỉnh của tam giác vuông có đường kính là cạnh huyền NP nên bán kính bằng 11/2 = 5,5 cm.", "18": "√64 + ∛(−125) − √[(−3)²] = 8 + (−5) − 3 = 0.", "19": "Tam giác ABC vuông tại A có ∠B = 45° nên là tam giác vuông cân, do đó AC = AB = 9 cm.", "2": "Đường thẳng cắt đường tròn tại hai điểm khi khoảng cách từ tâm đến đường thẳng nhỏ hơn bán kính, tức d < R. Chọn A.", "20": "Diện tích nửa hình tròn bán kính 2 dm là (1/2) · π · 2² ≈ (1/2) · 3,14 · 4 = 6,28 dm².", "21": "Chiều cao tượng bằng chiều cao giác kế cộng phần cao trên tầm mắt: 1,5 + 9,1 · tan 35° ≈ 7,87 ≈ 7,9 m.", "22": "Nửa độ dài dây bằng √(10² − 6²) = √64 = 8 cm theo định lí Pythagore, nên dây dài 2 · 8 = 16 cm.", "3": "Hai tiếp tuyến kẻ từ cùng một điểm P tới đường tròn thì bằng nhau nên PB = PA = 12 cm. Chọn C.", "4": "Dây lớn nhất của đường tròn là đường kính, dài 2 · 4 = 8 cm. Chọn A.", "5": "Thay x = −2 vào 2x − 1 < −3 được −5 < −3, đúng; ba bất phương trình còn lại đều sai. Chọn C.", "6": "Độ dài cung là l = πRn/180 = π · 9 · 40/180 = 2π cm. Chọn B.", "7": "Vì OM = 8 cm > R = 7 cm nên điểm M nằm ngoài đường tròn (O). Chọn C.", "8": "Trong tam giác vuông, mỗi cạnh góc vuông bằng cạnh huyền nhân với côsin của góc kề nó. Chọn D.", "9": "Số đo cung nhỏ AB bằng số đo góc ở tâm chắn cung đó nên bằng 105°. Chọn A."}}, {"id": 4, "ten": "ĐỀ SỐ 4 (Hà Tĩnh)", "phan1": [{"cau": "Giá trị của biểu thức √12 − √3 bằng:", "phuong_an": ["√3", "3", "9", "3√3"], "dap_an": "A"}, {"cau": "Cho tam giác ABC vuông tại A, ta có sin B bằng:", "phuong_an": ["AB/BC", "AC/BC", "AB/AC", "AC/AB"], "dap_an": "B"}, {"cau": "Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?", "phuong_an": ["x² + 2 ≥ 0", "2x³ − 8 < 0", "x − 1 > 0", "2√x − 3 ≥ 0"], "dap_an": "C"}, {"cau": "Cho a < b, bất đẳng thức nào sau đây luôn đúng?", "phuong_an": ["a − 1 > b − 1", "6a < 6b", "a + 6 > b + 6", "−a + 2 < −b + 2"], "dap_an": "B"}, {"cau": "Căn bậc hai số học của 5 là:", "phuong_an": ["25 và −25", "±√5", "−√5", "√5"], "dap_an": "D"}, {"cau": "Điều kiện xác định của biểu thức √(x + 8) là:", "phuong_an": ["x ≥ 0", "x ≤ −8", "x ≥ −8", "x > 8"], "dap_an": "C"}, {"cau": "Giá trị của biểu thức 3 · √(7/3) bằng:", "phuong_an": ["√21", "√7", "√(7/27)", "21"], "dap_an": "A"}, {"cau": "Giá trị của ∛27 bằng:", "phuong_an": ["9", "3", "3√3", "1/9"], "dap_an": "B"}, {"cau": "Diện tích của hình quạt tròn bán kính R ứng với cung n° là:", "phuong_an": ["πRn", "πRn/180", "πRn/360", "πR²n/360"], "dap_an": "D"}, {"cau": "Đường thẳng a và đường tròn (O) cắt nhau, chúng có số điểm chung là:", "phuong_an": ["Ba", "Hai", "Một", "Không"], "dap_an": "B"}, {"cau": "Đường tròn có tất cả bao nhiêu trục đối xứng?", "phuong_an": ["Vô số", "Một", "Hai", "Bốn"], "dap_an": "A"}, {"cau": "Trên đường tròn (O), cho cung nhỏ AB có số đo bằng 100°. Số đo của ∠AOB bằng:", "phuong_an": ["200°", "260°", "100°", "50°"], "dap_an": "C"}], "phan2": [{"cau": "Theo kế hoạch, hai xí nghiệp phải làm tổng cộng 400 dụng cụ. Thực tế, xí nghiệp I vượt mức 20%, xí nghiệp II vượt mức 30% so với kế hoạch nên cả hai xí nghiệp vượt mức 102 dụng cụ. Gọi số dụng cụ của xí nghiệp I và II theo kế hoạch lần lượt là x, y (x, y ∈ N*; x, y < 400).", "y": ["Theo kế hoạch, ta có phương trình x + y = 400.", "Thực tế, ta có phương trình 1,2x + 1,3y = 102.", "Hệ phương trình biểu diễn mối quan hệ giữa x và y là {x + y = 400; 0,2x + 0,3y = 102}.", "Theo kế hoạch, xí nghiệp I làm 180 dụng cụ, xí nghiệp II làm 220 dụng cụ."], "dap_an": ["Đ", "S", "Đ", "Đ"]}, {"cau": "Từ điểm M nằm ngoài đường tròn (O), vẽ hai tiếp tuyến MA, MB với (O) (A, B là tiếp điểm) sao cho ∠AOB = 140°.", "y": ["Tam giác MAB cân tại M.", "OM vuông góc với AB.", "∠AOM = ∠BOM.", "∠AMO = 70°."], "dap_an": ["Đ", "Đ", "Đ", "S"]}, {"cau": "Cho hệ phương trình {3x + 2y = 4; 4x − y = 9} và biểu thức P = [1/(√x + 3) + 1/(√x − 3)] · [(√x − 3)/√x] với x > 0, x ≠ 9.", "y": ["Nghiệm của hệ phương trình là (2; −1).", "Giá trị của biểu thức x + y tại nghiệm của hệ bằng 3.", "Kết quả rút gọn biểu thức P là P = 2/(√x + 3).", "Với x = 1 thì giá trị của P bằng 1/2."], "dap_an": ["Đ", "S", "Đ", "Đ"]}, {"cau": "Từ điểm A nằm ngoài đường tròn (O), vẽ hai tiếp tuyến AB, AC (B, C là tiếp điểm). Kẻ đường kính BD, kẻ CK ⊥ BD (K ∈ BD). Gọi H là giao điểm của AO và BC, I là giao điểm của AD và CK.", "y": ["Bốn điểm A, B, O, C cùng nằm trên một đường tròn.", "AO là đường trung trực của đoạn thẳng BC nên HB = HC.", "I là trung điểm của đoạn thẳng CK.", "IH vuông góc với BD."], "dap_an": ["Đ", "Đ", "Đ", "S"]}], "phan3": [{"cau": "Nghiệm của bất phương trình 2x − 6 < 0 có dạng x < m. Giá trị của m bằng bao nhiêu?", "dap_an": "3"}, {"cau": "Rút gọn biểu thức M = √[(√3 − a)²] − a với a > √3, kết quả có dạng −√k. Hỏi k bằng bao nhiêu?", "dap_an": "3"}, {"cau": "Bác An đặt một chiếc thang dài 4 m tựa vào tường. Cần đặt chân thang cách chân tường bao nhiêu mét để thang tạo với mặt đất một góc “an toàn” là 65° (làm tròn kết quả đến hàng phần trăm)?", "dap_an": "1,69 m"}, {"cau": "Một miếng bánh pizza hình quạt tròn bán kính 20 cm, góc ở tâm 45°. Diện tích miếng bánh có dạng aπ (cm²), tìm a.", "dap_an": "50"}, {"cau": "Thiết kế bồn đựng nước hình hộp chữ nhật không nắp, đáy vuông, thể tích 4 m³. Để diện tích vật liệu inox ít nhất thì cạnh đáy bồn phải bằng bao nhiêu mét?", "dap_an": "2 m"}, {"cau": "Với kích thước tối ưu ở Câu 21, chiều cao của bồn nước bằng bao nhiêu mét?", "dap_an": "1 m"}], "loi_giai": {"1": "√12 − √3 = 2√3 − √3 = √3. Chọn A.", "10": "Đường thẳng cắt đường tròn tại hai điểm phân biệt nên chúng có hai điểm chung. Chọn B.", "11": "Mọi đường thẳng đi qua tâm đều là trục đối xứng của đường tròn, nên đường tròn có vô số trục đối xứng. Chọn A.", "12": "Số đo góc ở tâm bằng số đo cung bị chắn, nên ∠AOB = 100°. Chọn C.", "13": "a) Đúng: tổng số dụng cụ theo kế hoạch là x + y = 400. b) Sai: 1,2x + 1,3y là tổng số dụng cụ thực tế, bằng 400 + 102 = 502, không phải 102. c) Đúng: phần vượt mức là 0,2x + 0,3y = 102, kết hợp với x + y = 400 được hệ đã cho. d) Đúng: giải hệ được x = 180, y = 220.", "14": "Hai tiếp tuyến MA, MB cắt nhau tại M nên MA = MB và MO là tia phân giác của ∠AOB, đồng thời MO là đường trung trực của AB. Do đó a), b), c) đều đúng. Vì ∠AOM = 140°/2 = 70° và OA ⊥ MA nên ∠AMO = 90° − 70° = 20°, vậy d) sai.", "15": "a) Đúng: giải hệ {3x + 2y = 4; 4x − y = 9} được x = 2, y = −1. b) Sai: x + y = 2 + (−1) = 1, không phải 3. c) Đúng: P = [2√x/(x − 9)] · [(√x − 3)/√x] = 2/(√x + 3). d) Đúng: với x = 1, P = 2/(1 + 3) = 1/2.", "16": "a) Đúng: ∠ABO = ∠ACO = 90° nên A, B, O, C cùng thuộc đường tròn đường kính AO. b) Đúng: AB = AC và OB = OC nên AO là đường trung trực của BC, suy ra HB = HC. c) Đúng: từ CK ∥ AB (cùng vuông góc với BD), CD ∥ AO (cùng vuông góc với BC) và định lí Thales suy ra I là trung điểm của CK. d) Sai: H, I lần lượt là trung điểm của BC, CK nên IH là đường trung bình của tam giác BCK, do đó IH ∥ BD chứ không vuông góc với BD.", "17": "2x − 6 < 0 ⇔ 2x < 6 ⇔ x < 3, vậy m = 3.", "18": "Vì a > √3 nên √[(√3 − a)²] = a − √3, do đó M = a − √3 − a = −√3. Vậy k = 3.", "19": "Khoảng cách từ chân thang đến chân tường là 4 · cos 65° ≈ 1,69 m.", "2": "Trong tam giác ABC vuông tại A, sin B = cạnh đối/cạnh huyền = AC/BC. Chọn B.", "20": "Diện tích miếng bánh là S = π · 20² · 45/360 = 50π cm², vậy a = 50.", "21": "Gọi cạnh đáy là x (m) thì chiều cao là 4/x² (m) và diện tích vật liệu là S = x² + 16/x = x² + 8/x + 8/x ≥ 12 theo bất đẳng thức AM–GM. Dấu bằng khi x² = 8/x, tức x = 2 m.", "22": "Với cạnh đáy 2 m, chiều cao của bồn là h = 4/2² = 1 m.", "3": "Bất phương trình bậc nhất một ẩn có dạng ax + b > 0 (hoặc <, ≥, ≤) với a ≠ 0; chỉ x − 1 > 0 thỏa mãn. Chọn C.", "4": "Từ a < b, nhân hai vế với 6 > 0 được 6a < 6b. Chọn B.", "5": "Căn bậc hai số học của 5 là số không âm có bình phương bằng 5, tức √5. Chọn D.", "6": "Biểu thức √(x + 8) xác định khi x + 8 ≥ 0, tức x ≥ −8. Chọn C.", "7": "3 · √(7/3) = √(9 · 7/3) = √21. Chọn A.", "8": "Vì 3³ = 27 nên ∛27 = 3. Chọn B.", "9": "Diện tích hình quạt tròn bán kính R, cung n° là S = πR²n/360. Chọn D."}}];
+const app = document.getElementById('app');
+let timerId = null;
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+
+function home(){
+  stopTimer();
+  app.innerHTML = '<input class="search" id="q" placeholder="Tìm đề theo tên…">' +
+    DATA.map(d=>`<div class="card" data-name="${esc(d.ten.toLowerCase())}">
+      <h2>${esc(d.ten)}</h2>
+      <div class="muted">Đề kiểm tra cuối học kỳ I · Toán 9 · 22 câu · 10 điểm · 90 phút</div>
+      <div class="btns">
+        <a class="btn" href="#de-${d.id}-bai-giang">Bài giảng</a>
+        <a class="btn" href="#de-${d.id}-luyen-tap">Luyện tập</a>
+        <a class="btn" href="#de-${d.id}-lam-bai">Làm bài</a>
+        <a class="btn" href="#de-${d.id}-trinh-chieu">Trình chiếu</a>
+      </div></div>`).join('');
+  const q=document.getElementById('q');
+  q.oninput=()=>{const v=q.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(v)?'':'none');};
+}
+
+function questionsHTML(d, mode){
+  // mode: 'bai-giang' | 'luyen-tap' | 'lam-bai'
+  let h='';
+  h+='<h2 class="part">Phần I. Trắc nghiệm nhiều lựa chọn (3,0 điểm)</h2><p class="muted">Mỗi câu chỉ chọn một phương án. Mỗi câu đúng 0,25 điểm.</p>';
+  d.phan1.forEach((q,i)=>{
+    h+=`<div class="q" id="cau-${i+1}"><h3>Câu ${i+1}. <span class="pts">(0,25 điểm)</span></h3><div>${esc(q.cau)}</div><div class="opts">`+
+      q.phuong_an.map((o,j)=>`<button class="opt" data-q="p1-${i}" data-v="${'ABCD'[j]}">${'ABCD'[j]}. ${esc(o)}</button>`).join('')+
+      `</div>${mode==='luyen-tap'?`<div class="btns"><button onclick="checkP1(${d.id},${i})">Kiểm tra</button></div><div class="feedback" id="fb-p1-${i}"></div>`:''}
+      <div class="sol" id="sol-${i+1}"><b>Đáp án: ${q.dap_an}.</b> ${esc(d.loi_giai[String(i+1)])}</div></div>`;
+  });
+  h+='<h2 class="part">Phần II. Trắc nghiệm Đúng – Sai (4,0 điểm)</h2><p class="muted">Mỗi câu 1,0 điểm, mỗi ý đúng 0,25 điểm.</p>';
+  d.phan2.forEach((q,i)=>{
+    h+=`<div class="q" id="cau-${i+13}"><h3>Câu ${i+13}. <span class="pts">(1,0 điểm)</span></h3><div>${esc(q.cau)}</div>`+
+      q.y.map((y,j)=>`<div class="tf"><div class="txt">${'abcd'[j]}) ${esc(y)}</div><div class="pick">
+        <button data-q="p2-${i}-${j}" data-v="Đ">Đúng</button><button data-q="p2-${i}-${j}" data-v="S">Sai</button></div></div>`).join('')+
+      `${mode==='luyen-tap'?`<div class="btns"><button onclick="checkP2(${d.id},${i})">Kiểm tra</button></div><div class="feedback" id="fb-p2-${i}"></div>`:''}
+      <div class="sol" id="sol-${i+13}"><b>Đáp án: ${q.dap_an.join(' – ')}.</b> ${esc(d.loi_giai[String(i+13)])}</div></div>`;
+  });
+  h+='<h2 class="part">Phần III. Trắc nghiệm trả lời ngắn (3,0 điểm)</h2><p class="muted">Mỗi câu đúng 0,5 điểm. Chỉ ghi kết quả.</p>';
+  d.phan3.forEach((q,i)=>{
+    h+=`<div class="q" id="cau-${i+17}"><h3>Câu ${i+17}. <span class="pts">(0,5 điểm)</span></h3><div>${esc(q.cau)}</div>
+      <div style="margin-top:10px">Đáp số: <input class="ans" id="ans-${i}" placeholder="Nhập đáp số"></div>
+      ${mode==='luyen-tap'?`<div class="btns"><button onclick="checkP3(${d.id},${i})">Kiểm tra</button></div><div class="feedback" id="fb-p3-${i}"></div>`:''}
+      <div class="sol" id="sol-${i+17}"><b>Đáp án: ${esc(q.dap_an)}.</b> ${esc(d.loi_giai[String(i+17)])}</div></div>`;
+  });
+  return h;
+}
+
+function bindPicks(){
+  document.querySelectorAll('.opt,.tf .pick button').forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+    };
+  });
+}
+function picked(q){const el=document.querySelector(`[data-q="${q}"].sel`);return el?el.dataset.v:null;}
+
+function normAns(s){
+  s=String(s).trim().toLowerCase().replace(/\s+/g,' ').replace('.',',');
+  const m=s.match(/-?\d+(,\d+)?/);
+  if(m && !/[a-zà-ỹ]/.test(s.replace(m[0],''))) return m[0];
+  return s;
+}
+function ansOK(user, correct){
+  if(!user || !user.trim()) return false;
+  const u=normAns(user), c=normAns(correct);
+  if(u===c) return true;
+  const un=parseFloat(u.replace(',','.')), cn=parseFloat(c.replace(',','.'));
+  return !isNaN(un)&&!isNaN(cn)&&Math.abs(un-cn)<1e-9;
+}
+
+function checkP1(id,i){
+  const d=DATA[id-1], v=picked('p1-'+i), fb=document.getElementById('fb-p1-'+i);
+  document.querySelectorAll(`[data-q="p1-${i}"]`).forEach(b=>{
+    b.classList.toggle('right', b.dataset.v===d.phan1[i].dap_an);
+    b.classList.toggle('wrong', b.dataset.v===v && v!==d.phan1[i].dap_an);
+  });
+  fb.className='feedback '+(v===d.phan1[i].dap_an?'ok':'bad');
+  fb.textContent = !v?'Bạn chưa chọn phương án.':(v===d.phan1[i].dap_an?'Đúng!':'Chưa đúng. Đáp án đúng là '+d.phan1[i].dap_an+'.');
+  document.getElementById('sol-'+(i+1)).classList.add('show');
+}
+function checkP2(id,i){
+  const d=DATA[id-1]; let right=0;
+  d.phan2[i].dap_an.forEach((a,j)=>{
+    const v=picked(`p2-${i}-${j}`); if(v===a) right++;
+    document.querySelectorAll(`[data-q="p2-${i}-${j}"]`).forEach(b=>{
+      b.classList.toggle('right', b.dataset.v===a);
+      b.classList.toggle('wrong', b.dataset.v===v && v!==a);
+    });
+  });
+  const fb=document.getElementById('fb-p2-'+i);
+  fb.className='feedback '+(right===4?'ok':'bad');
+  fb.textContent=`Đúng ${right}/4 ý (${(right*0.25).toFixed(2).replace('.',',')} điểm). Đáp án: ${d.phan2[i].dap_an.join(' – ')}.`;
+  document.getElementById('sol-'+(i+13)).classList.add('show');
+}
+function checkP3(id,i){
+  const d=DATA[id-1], inp=document.getElementById('ans-'+i), ok=ansOK(inp.value,d.phan3[i].dap_an);
+  inp.className='ans '+(ok?'right':'wrong');
+  const fb=document.getElementById('fb-p3-'+i);
+  fb.className='feedback '+(ok?'ok':'bad');
+  fb.textContent=ok?'Đúng!':'Chưa đúng. Đáp án đúng là '+d.phan3[i].dap_an+'.';
+  document.getElementById('sol-'+(i+17)).classList.add('show');
+}
+
+function navHTML(){
+  let h='<div class="nav"><span class="sep">I:</span>';
+  for(let i=1;i<=12;i++) h+=`<button onclick="document.getElementById('cau-${i}').scrollIntoView({behavior:'smooth'})">${i}</button>`;
+  h+='<span class="sep">II:</span>';
+  for(let i=13;i<=16;i++) h+=`<button onclick="document.getElementById('cau-${i}').scrollIntoView({behavior:'smooth'})">${i}</button>`;
+  h+='<span class="sep">III:</span>';
+  for(let i=17;i<=22;i++) h+=`<button onclick="document.getElementById('cau-${i}').scrollIntoView({behavior:'smooth'})">${i}</button>`;
+  return h+'</div>';
+}
+
+function examPage(d, mode){
+  stopTimer();
+  const titles={'bai-giang':'Bài giảng','luyen-tap':'Luyện tập','lam-bai':'Làm bài'};
+  let tools='';
+  if(mode==='bai-giang') tools='<button class="primary" onclick="document.querySelectorAll(\'.sol\').forEach(s=>s.classList.add(\'show\'))">Hiện tất cả lời giải</button><button onclick="document.querySelectorAll(\'.sol\').forEach(s=>s.classList.remove(\'show\'))">Ẩn lời giải</button>';
+  if(mode==='lam-bai') tools='<span class="timer" id="timer">90:00</span>';
+  app.innerHTML=`<a href="#">← Về danh sách đề</a>
+    <h2 style="margin:10px 0 2px">${esc(d.ten)} — ${titles[mode]}</h2>
+    <div class="muted">Đề kiểm tra cuối học kỳ I · Toán 9 · Năm học 2026–2027 · 90 phút</div>
+    ${navHTML()}
+    <div class="toolbar">${tools}</div>
+    ${questionsHTML(d,mode)}
+    ${mode==='lam-bai'?'<div class="card" id="result"><button class="primary" onclick="submitExam('+d.id+')">Nộp bài</button></div>':''}`;
+  bindPicks();
+  if(mode==='bai-giang'){
+    document.querySelectorAll('.q').forEach(q=>{
+      const sol=q.querySelector('.sol');
+      const b=document.createElement('button'); b.textContent='Xem lời giải'; b.style.marginTop='10px';
+      b.onclick=()=>{sol.classList.toggle('show');b.textContent=sol.classList.contains('show')?'Ẩn lời giải':'Xem lời giải';};
+      q.insertBefore(b,sol);
+    });
+  }
+  if(mode==='lam-bai'){
+    let remain=90*60;
+    const el=document.getElementById('timer');
+    timerId=setInterval(()=>{
+      remain--;
+      const m=String(Math.floor(remain/60)).padStart(2,'0'), s=String(remain%60).padStart(2,'0');
+      el.textContent=m+':'+s; if(remain<=300) el.classList.add('low');
+      if(remain<=0){stopTimer();submitExam(d.id);}
+    },1000);
+  }
+  window.scrollTo(0,0);
+}
+
+function submitExam(id){
+  stopTimer();
+  const d=DATA[id-1]; let score=0, detail=[];
+  d.phan1.forEach((q,i)=>{const ok=picked('p1-'+i)===q.dap_an; if(ok)score+=0.25;
+    document.querySelectorAll(`[data-q="p1-${i}"]`).forEach(b=>{b.disabled=true;b.classList.toggle('right',b.dataset.v===q.dap_an);b.classList.toggle('wrong',b.classList.contains('sel')&&b.dataset.v!==q.dap_an);});});
+  let p2right=0;
+  d.phan2.forEach((q,i)=>q.dap_an.forEach((a,j)=>{const v=picked(`p2-${i}-${j}`); if(v===a){score+=0.25;p2right++;}
+    document.querySelectorAll(`[data-q="p2-${i}-${j}"]`).forEach(b=>{b.disabled=true;b.classList.toggle('right',b.dataset.v===a);b.classList.toggle('wrong',b.classList.contains('sel')&&b.dataset.v!==a);});}));
+  d.phan3.forEach((q,i)=>{const inp=document.getElementById('ans-'+i), ok=ansOK(inp.value,q.dap_an); if(ok)score+=0.5;
+    inp.disabled=true; inp.className='ans '+(ok?'right':'wrong');});
+  document.querySelectorAll('.sol').forEach(s=>s.classList.add('show'));
+  const r=document.getElementById('result');
+  r.innerHTML=`<div class="score">Điểm của bạn: ${score.toFixed(2).replace('.',',')} / 10</div>
+    <p class="muted">Đáp án đúng được tô xanh, lựa chọn sai tô đỏ. Lời giải từng câu đã hiện bên dưới mỗi câu.</p>
+    <div class="btns"><a class="btn" href="#de-${id}-lam-bai" onclick="setTimeout(()=>location.reload(),50)">Làm lại</a><a class="btn" href="#">Về danh sách đề</a></div>`;
+  r.scrollIntoView({behavior:'smooth'});
+}
+
+let slideIdx=0;
+function slidePage(d){
+  stopTimer(); slideIdx=0;
+  app.innerHTML=`<a href="#">← Về danh sách đề</a>
+    <h2 style="margin:10px 0 2px">${esc(d.ten)} — Trình chiếu</h2>
+    <div class="toolbar">
+      <button onclick="moveSlide(${d.id},-1)">← Câu trước</button>
+      <span id="slide-pos" style="font-weight:700"></span>
+      <button onclick="moveSlide(${d.id},1)">Câu tiếp →</button>
+      <button class="primary" onclick="document.querySelector('.slide .sol').classList.toggle('show')">Hiện/ẩn đáp án & lời giải</button>
+    </div>
+    <div class="slide" id="slide"></div>
+    <p class="muted">Dùng phím ← → để chuyển câu.</p>`;
+  renderSlide(d);
+  document.onkeydown=e=>{
+    if(!location.hash.includes('trinh-chieu')){document.onkeydown=null;return;}
+    if(e.key==='ArrowRight')moveSlide(d.id,1);
+    if(e.key==='ArrowLeft')moveSlide(d.id,-1);
+  };
+  window.scrollTo(0,0);
+}
+function slideQuestion(d,idx){
+  if(idx<12){const q=d.phan1[idx];return `<div class="q"><h3>Câu ${idx+1}. <span class="pts">Phần I · 0,25 điểm</span></h3><div>${esc(q.cau)}</div>
+    <div class="opts">${q.phuong_an.map((o,j)=>`<button class="opt">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}</div>
+    <div class="sol"><b>Đáp án: ${q.dap_an}.</b> ${esc(d.loi_giai[String(idx+1)])}</div></div>`;}
+  if(idx<16){const i=idx-12,q=d.phan2[i];return `<div class="q"><h3>Câu ${idx+1}. <span class="pts">Phần II · 1,0 điểm</span></h3><div>${esc(q.cau)}</div>
+    ${q.y.map((y,j)=>`<div class="tf"><div class="txt">${'abcd'[j]}) ${esc(y)}</div></div>`).join('')}
+    <div class="sol"><b>Đáp án: ${q.dap_an.join(' – ')}.</b> ${esc(d.loi_giai[String(idx+1)])}</div></div>`;}
+  const i=idx-16,q=d.phan3[i];return `<div class="q"><h3>Câu ${idx+1}. <span class="pts">Phần III · 0,5 điểm</span></h3><div>${esc(q.cau)}</div>
+    <div style="margin-top:10px">Đáp số: ……………</div>
+    <div class="sol"><b>Đáp án: ${esc(q.dap_an)}.</b> ${esc(d.loi_giai[String(idx+1)])}</div></div>`;
+}
+function renderSlide(d){
+  document.getElementById('slide').innerHTML=slideQuestion(d,slideIdx);
+  document.getElementById('slide-pos').textContent=`Câu ${slideIdx+1} / 22`;
+}
+function moveSlide(id,step){
+  const d=DATA[id-1];
+  slideIdx=Math.min(21,Math.max(0,slideIdx+step));
+  renderSlide(d);
+}
+
+function route(){
+  const m=location.hash.match(/^#de-(\d+)-(bai-giang|luyen-tap|lam-bai|trinh-chieu)$/);
+  if(m){
+    const d=DATA[Number(m[1])-1];
+    if(!d){home();return;}
+    if(m[2]==='trinh-chieu') slidePage(d); else examPage(d,m[2]);
+  } else home();
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
