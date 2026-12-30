@@ -77,7 +77,7 @@ function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
 function home(){
   stopTimer();
   app.innerHTML = `<div class="card hero-card"><h2>Ôn tập trọng tâm — cuối kỳ I</h2>
-      <div class="muted">Phân tích 132 câu của 6 đề đầu: chủ đề nào xuất hiện nhiều nhất, 5 dạng không được mất điểm và kế hoạch ôn 2 buổi.</div>
+      <div class="muted">Phân tích 198 câu của 9 đề: chủ đề nào xuất hiện nhiều nhất, 5 dạng không được mất điểm và kế hoạch ôn 2 buổi.</div>
       <div class="btns"><a class="btn" href="#on-trong-tam">Xem phiếu ôn trọng tâm</a></div></div>` +
     '<input class="search" id="q" placeholder="Tìm đề theo tên…">' +
     DATA.map(d=>`<div class="card" data-name="${esc(d.ten.toLowerCase())}">
@@ -286,23 +286,23 @@ function moveSlide(id,step){
 function onTrongTam(){
   stopTimer();
   const topics=[
-    ['Đường tròn: dây, cung, tiếp tuyến, vị trí tương đối, quạt / vành khuyên',42,'#0f766e'],
-    ['Căn bậc hai/ba & rút gọn biểu thức chứa căn',34,'#2563a8'],
-    ['Phương trình: bậc nhất hai ẩn, tích, chứa ẩn ở mẫu',32,'#6d4fa1'],
-    ['Tỉ số lượng giác, tam giác vuông & bài toán đo đạc (thang, chiều cao)',25,'#d97706'],
-    ['Bất đẳng thức & bất phương trình bậc nhất',19,'#c0392b'],
-    ['Hệ phương trình & bài toán lập hệ',14,'#1e8a49']
+    ['Đường tròn: dây, cung, tiếp tuyến, vị trí tương đối, quạt / vành khuyên',64,'#0f766e'],
+    ['Căn bậc hai/ba & rút gọn biểu thức chứa căn',45,'#2563a8'],
+    ['Phương trình: bậc nhất hai ẩn, tích, chứa ẩn ở mẫu',41,'#6d4fa1'],
+    ['Tỉ số lượng giác, tam giác vuông & bài toán đo đạc (thang, chiều cao)',37,'#d97706'],
+    ['Bất đẳng thức & bất phương trình bậc nhất',35,'#c0392b'],
+    ['Hệ phương trình & bài toán lập hệ',21,'#1e8a49']
   ];
   app.innerHTML=`<a href="#">← Về danh sách đề</a>
     <div class="card" style="margin-top:10px">
       <h2>Ôn tập trọng tâm Toán 9 — cuối kỳ I</h2>
-      <p class="muted">Phân tích 132 câu của 6 đề đầu (Đề 1–6; chưa gồm Đề 7 Kinh Môn, Đề 8 mã 101 và Đề 9 soạn mới). <b>Cả 6 chủ đề dưới đây đều xuất hiện ở cả 6/6 đề đầu.</b></p>
+      <p class="muted">Phân tích 198 câu của 9 đề. <b>Cả 6 chủ đề dưới đây đều xuất hiện ở cả 9/9 đề.</b></p>
       <h3>Chủ đề xuất hiện nhiều nhất</h3>
       ${topics.map(t=>`<div class="bar-row"><div>${t[0]}</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(t[1]/42*100)}%;background:${t[2]}"></div></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(t[1]/64*100)}%;background:${t[2]}"></div></div>
         <div class="bar-num" style="color:${t[2]}">${t[1]} câu</div></div>`).join('')}
-      <p class="muted">Đường tròn áp đảo với 42 câu, tiếp theo là căn & rút gọn biểu thức (34 câu) và phương trình (32 câu) — ưu tiên ôn chắc ba chủ đề này trước.</p>
-      <p class="muted">Một câu có thể thuộc nhiều chủ đề nên tổng các thanh lớn hơn 132.</p>
+      <p class="muted">Đường tròn áp đảo với 64 câu, tiếp theo là căn & rút gọn biểu thức (45 câu) và phương trình (41 câu) — ưu tiên ôn chắc ba chủ đề này trước. Tỉ số lượng giác/đo đạc (37 câu) và bất phương trình (35 câu) bám sát phía sau.</p>
+      <p class="muted">Một câu có thể thuộc nhiều chủ đề nên tổng các thanh lớn hơn 198.</p>
       <div class="tipbox"><h2>5 dạng không được mất điểm</h2>
         <ol>
           <li>Tiếp tuyến: hai tiếp tuyến từ một điểm thì bằng nhau; OM là trung trực của dây chung.</li>
@@ -312,7 +312,7 @@ function onTrongTam(){
           <li>Bài toán đo đạc: vẽ hình, ghi góc nâng, cộng/trừ đoạn (chiều cao mắt, chân thang).</li>
         </ol></div>
       <div class="plan"><h2>Kế hoạch ôn 2 buổi</h2>
-        <h3>Buổi 1 — Đại số:</h3><p>căn & rút gọn biểu thức → hệ phương trình / lập hệ → bất phương trình.</p>
+        <h3>Buổi 1 — Đại số:</h3><p>căn & rút gọn biểu thức → phương trình (tích, chứa ẩn ở mẫu, chứa căn) → hệ phương trình / lập hệ → bất phương trình.</p>
         <h3>Buổi 2 — Hình học:</h3><p>đường tròn & tiếp tuyến → tỉ số lượng giác & đo đạc → làm 1 đề 90 phút bấm giờ.</p></div>
       <div class="btns"><a class="btn" href="#">Luyện 9 đề ngay</a></div>
     </div>`;
